@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper and this repository."
-title: "Infection-related images reduce cortical edge metastability: a specification-curve analysis of a block-design fMRI study (code and data)"
-version: "2.1.0"
-date-released: 2026-10-19
+title: "Infection-related images reduce cortical edge metastability"
+version: "2.2.0"
+date-released: 2026-11-04
 authors:
   - family-names: Choi
     given-names: Jeyoon
@@ -12,7 +12,7 @@ authors:
     affiliation: "Center for Brain and Cognition, Universitat Pompeu Fabra"
   - family-names: Garcia-Guzman
     given-names: Elvira
-    affiliation: "Center for Brain and Cognition, Universitat Pompeu Fabra"
+    affiliation: "Computational Neuroscience Group, Universitat Pompeu Fabra"
   - family-names: Sugiura
     given-names: Motoaki
     affiliation: "Institute of Development, Aging and Cancer, Tohoku University"

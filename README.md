@@ -1,6 +1,6 @@
-# Infection-related images reduce cortical edge metastability: a specification-curve analysis of a block-design fMRI study
+# Infection-related images reduce cortical edge metastability
 
-Code and derived data for Choi, Berjaga-Buisan, Garcia-Guzman, Sugiura and Deco, *Network Neuroscience* (manuscript in preparation). Forty-four adults viewed alternating 18-s blocks of infection-related and neutral images in two fMRI runs; we ask whether the images reduce cortical edge metastability, and how much of the answer depends on analysis conventions.
+Code and derived data for Choi, Berjaga-Buisan, Garcia-Guzman, Sugiura and Deco, submitted to *Royal Society Open Science* (preprint: https://doi.org/10.64898/2026.10.27.762178). Forty-four adults viewed alternating 18-s blocks of infection-related and neutral images in two fMRI runs; we ask whether the images reduce cortical edge metastability, and how much of the answer depends on analysis conventions.
 
 This release supersedes the Zenodo record of the earlier version (doi:10.5281/zenodo.19807235). Two data-processing errors in that version were found and corrected; `CORRECTION.md` documents both, with every reported statistic before and after.
 
@@ -25,6 +25,8 @@ code/
   analysis/control_analyses.py       evoked-response and nuisance controls, run 2 replication, condition-specific GSR,
                                      alternating blocks, button counts, hemispheres, across-run covariance (needs derivatives)
   analysis/composition_checks.py     covariance-matched surrogates and composition of the contrast (needs derivatives)
+  analysis/aomic_extract.py          parcellation of AOMIC PIOP1 and PIOP2 from OpenNeuro
+  analysis/aomic_controls.py         post hoc faces-versus-ovals contrast in AOMIC, with a check against the control analyses
   analysis/secondary_analyses.py     everything downstream of the per-participant tables (runs from data/)
   analysis/validity_checks.py        test-retest of the contrast; block-level rating models (runs from data/)
   figures/build_figures.py           Figures 1-5 and S1-S4 (runs from data/ and results/)
@@ -33,7 +35,7 @@ code/
 CORRECTION.md              the two corrections, with before-and-after values
 ```
 
-Version 2.1.0 adds the control, composition and replication analyses and excludes run 2 of participant 1, whose exported run 2 file was a copy of run 1 (see `data/README.md`); all run 2 and across-run results use n = 43. Run 1 results are unchanged from 2.0.0.
+Version 2.2.0 adds a post hoc contrast in public data (AOMIC PIOP1 and PIOP2: angry and fearful faces minus ovals; `code/analysis/aomic_*.py`, `results/tables/aomic_*`) and points to the parcel time series on the Open Science Framework. Version 2.1.0 added the control, composition and replication analyses and excluded run 2 of participant 1, whose exported run 2 file was a copy of run 1 (see `data/README.md`); all run 2 and across-run results use n = 43. Run 1 results are unchanged from 2.0.0, and no earlier result changes in 2.2.0.
 
 ## Reproducing the tables and figures from the released data
 
@@ -48,7 +50,7 @@ python code/figures/build_figures.py            # figures/figure*.pdf|png|svg
 
 `build_figures.py` draws labelled placeholders where Figure 1 shows the two example stimuli, because the images are not ours to redistribute; it reads the surface renders that the two render scripts write to `figures/brains/`. The figures themselves are not stored in the repository; they appear in the article. Figure 1 also needs `brainspace` for the parcel centroids.
 
-The three scripts marked "needs derivatives" start from the fMRIPrep output (MNI152NLin2009cAsym, 2 mm) and the TemplateFlow atlases in that space; they take the data root as their first argument and write the per-participant tables that `data/edge_metastability/` contains. The preprocessed imaging data are available from the corresponding author under an institutional data-sharing agreement.
+The scripts marked "needs derivatives" start from the parcel time series, confounds and event files on the Open Science Framework (see the deposit's README for the folder layout; the DOI will be added here when the deposit is public). They take the data root as their first argument and write the per-participant tables that `data/edge_metastability/` contains. `extract_multires.py` documents how the time series were extracted from the fMRIPrep output (MNI152NLin2009cAsym, 2 mm) with the TemplateFlow atlases; raw and voxel-wise images are not shared. `aomic_extract.py` reads AOMIC from OpenNeuro, and `aomic_controls.py` checks its functions against `control_analyses_subject.csv` before the contrast.
 
 ## Analysis conventions in one paragraph
 
@@ -56,7 +58,7 @@ Parcel time series are z-scored (within run, or within the concatenated blocks o
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper and this repository (release v2.1.0).
+See `CITATION.cff`. Please cite the paper and this repository (release v2.2.0).
 
 ## Licence
 
