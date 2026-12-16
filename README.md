@@ -1,6 +1,6 @@
 # Infection-related images reduce cortical edge metastability
 
-Code and derived data for Choi, Berjaga-Buisan, Garcia-Guzman, Sugiura and Deco, submitted to *Royal Society Open Science* (preprint: https://doi.org/10.64898/2026.10.27.762178). Forty-four adults viewed alternating 18-s blocks of infection-related and neutral images in two fMRI runs; we ask whether the images reduce cortical edge metastability, and how much of the answer depends on analysis conventions.
+Code and derived data for Choi, Berjaga-Buisan, Garcia-Guzman, Sugiura and Deco (preprint: https://doi.org/10.64898/2026.10.27.762178). Forty-four adults viewed alternating 18-s blocks of infection-related and neutral images in two fMRI runs; we ask whether the images reduce cortical edge metastability, and how much of the answer depends on analysis conventions.
 
 This release supersedes the Zenodo record of the earlier version (doi:10.5281/zenodo.19807235). Two data-processing errors in that version were found and corrected; `CORRECTION.md` documents both, with every reported statistic before and after.
 
