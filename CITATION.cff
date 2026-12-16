@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper and this repository."
 title: "Infection-related images reduce cortical edge metastability"
-version: "2.2.0"
-date-released: 2026-11-04
+version: "2.3.0"
+date-released: 2026-12-16
 authors:
   - family-names: Choi
     given-names: Jeyoon

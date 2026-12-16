@@ -29,13 +29,15 @@ code/
   analysis/aomic_controls.py         post hoc faces-versus-ovals contrast in AOMIC, with a check against the control analyses
   analysis/secondary_analyses.py     everything downstream of the per-participant tables (runs from data/)
   analysis/validity_checks.py        test-retest of the contrast; block-level rating models (runs from data/)
+  analysis/individual_differences.py individualism-collectivism, perceived vulnerability and sex, globally and by
+                                     network (runs from data/)
   figures/build_figures.py           Figures 1-5 and S1-S4 (runs from data/ and results/)
   figures/render_brains.py           surface renders for Figures 2 and 4 (brainspace + surfplot)
   figures/render_fig1_brains.py      surface renders for Figure 1b
 CORRECTION.md              the two corrections, with before-and-after values
 ```
 
-Version 2.2.0 adds a post hoc contrast in public data (AOMIC PIOP1 and PIOP2: angry and fearful faces minus ovals; `code/analysis/aomic_*.py`, `results/tables/aomic_*`) and points to the parcel time series on the Open Science Framework. Version 2.1.0 added the control, composition and replication analyses and excluded run 2 of participant 1, whose exported run 2 file was a copy of run 1 (see `data/README.md`); all run 2 and across-run results use n = 43. Run 1 results are unchanged from 2.0.0, and no earlier result changes in 2.2.0.
+Version 2.3.0 adds `code/analysis/individual_differences.py` and its four tables (`results/tables/individual_differences_S22.csv` to `_S25.csv`): the correction across the four individualism-collectivism subscales, the subscales against within-network change, the sex difference by network, and ratings and perceived vulnerability by sex. No earlier result changes. Version 2.2.0 adds a post hoc contrast in public data (AOMIC PIOP1 and PIOP2: angry and fearful faces minus ovals; `code/analysis/aomic_*.py`, `results/tables/aomic_*`) and points to the parcel time series on the Open Science Framework. Version 2.1.0 added the control, composition and replication analyses and excluded run 2 of participant 1, whose exported run 2 file was a copy of run 1 (see `data/README.md`); all run 2 and across-run results use n = 43. Run 1 results are unchanged from 2.0.0, and no earlier result changes in 2.2.0.
 
 ## Reproducing the tables and figures from the released data
 
@@ -43,6 +45,7 @@ Version 2.2.0 adds a post hoc contrast in public data (AOMIC PIOP1 and PIOP2: an
 pip install -r requirements.txt
 python code/analysis/secondary_analyses.py      # results/tables/*.csv (sex, session, decomposition, motion, traits, grid)
 python code/analysis/validity_checks.py         # retest_reliability.csv, rating_lmm.csv
+python code/analysis/individual_differences.py  # individual_differences_S22-S25.csv
 python code/figures/render_brains.py            # surface renders -> figures/brains/ (run under xvfb-run on a headless machine)
 python code/figures/render_fig1_brains.py
 python code/figures/build_figures.py            # figures/figure*.pdf|png|svg
